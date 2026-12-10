@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Comitato Studentesco · Registro Presenze</title>
-    <!-- Tailwind CSS -->
+    <title>Comitato Studentesco</title>
+    <!-- Caricamento Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,38 +15,38 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif']
                     }
                 }
             }
-        }
+        };
     </script>
     <style>
-        /* Layout a celle tabellari: rende fisicamente impossibile che la spunta vada a capo sotto il nome */
-        .person-card {
+        /* Layout tabellare per mantenere sempre allineata la spunta a destra su ogni scheda classe */
+        .class-card {
             display: table !important;
             width: 100% !important;
             table-layout: fixed !important;
         }
-        .person-card-left {
+        .class-card-left {
             display: table-cell !important;
             vertical-align: middle !important;
             overflow: hidden !important;
         }
-        .person-card-left-inner {
+        .class-card-left-inner {
             display: flex !important;
             align-items: center !important;
             gap: 0.75rem !important;
             min-width: 0 !important;
         }
-        .person-card-right {
+        .class-card-right {
             display: table-cell !important;
             vertical-align: middle !important;
             width: 5.25rem !important;
             text-align: right !important;
             white-space: nowrap !important;
         }
-        .person-card-right-inner {
+        .class-card-right-inner {
             display: inline-flex !important;
             align-items: center !important;
             justify-content: flex-end !important;
@@ -54,36 +54,32 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-emerald-900/15 selection:text-emerald-900">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-emerald-900/15 selection:text-emerald-950">
 
-    <!-- Barra di Navigazione Superiore -->
+    <!-- Barra superiore con titolo e cambio vista -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 sm:h-16 gap-3">
-                <!-- Logo e Titolo -->
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-emerald-900 flex items-center justify-center text-white shadow-sm">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h1 class="text-lg font-bold text-slate-900 leading-tight">Comitato Studentesco</h1>
-                            <p class="text-xs text-slate-500 hidden sm:block">Gestione appelli e statistiche</p>
-                        </div>
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-900 flex items-center justify-center text-white shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-900 leading-tight">Comitato Studentesco</h1>
+                        <p class="text-xs text-slate-500 hidden sm:block">Registro presenze per classi</p>
                     </div>
                 </div>
 
-                <!-- Navigazione tra le due viste -->
-                <nav class="flex bg-slate-100 p-1 rounded-xl border border-slate-200/60" aria-label="Menu principale">
-                    <button id="nav-appello" onclick="switchView('appello')" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-white text-emerald-900 shadow-sm">
+                <nav class="flex bg-slate-100 p-1 rounded-xl border border-slate-200/70" aria-label="Navigazione">
+                    <button id="nav-appello" type="button" onclick="switchView('appello')" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-emerald-900 shadow-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
                         Appello
                     </button>
-                    <button id="nav-statistiche" onclick="switchView('statistiche')" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-slate-900">
+                    <button id="nav-statistiche" type="button" onclick="switchView('statistiche')" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
                         </svg>
@@ -94,18 +90,16 @@
         </div>
     </header>
 
-    <!-- Contenuto Principale -->
+    <!-- Contenuto principale -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
-        <!-- ==================== VISTA 1: PAGINA APPELLO ==================== -->
+        <!-- VISTA 1: APPELLO -->
         <section id="view-appello" class="space-y-6">
-            
-            <!-- Barra Strumenti Appello (Data, Azioni Rapide, Aggiungi Persona) -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
                     <div>
                         <label for="appello-date" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Data dell'Appello</label>
-                        <input type="date" id="appello-date" class="w-full sm:w-auto px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-emerald-800 transition">
+                        <input type="date" id="appello-date" class="w-full sm:w-auto px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-emerald-800">
                     </div>
                     <div class="h-8 w-px bg-slate-200 hidden sm:block mt-4"></div>
                     <div class="pt-1 sm:pt-4 flex items-center gap-2">
@@ -116,15 +110,14 @@
                     </div>
                 </div>
 
-                <!-- Pulsanti di controllo -->
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="markAll(true)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-200 transition active:scale-95">
+                    <button type="button" onclick="markAll(true)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-200 transition active:scale-95">
                         Segna tutte presenti
                     </button>
-                    <button onclick="markAll(false)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition active:scale-95">
+                    <button type="button" onclick="markAll(false)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition active:scale-95">
                         Deseleziona tutte
                     </button>
-                    <button onclick="openAddModal()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-900/10 text-emerald-900 hover:bg-emerald-900/20 border border-emerald-800/25 transition flex items-center gap-1.5 active:scale-95">
+                    <button type="button" onclick="openAddModal()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-900/10 text-emerald-900 hover:bg-emerald-900/20 border border-emerald-800/25 transition flex items-center gap-1.5 active:scale-95">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
                         </svg>
@@ -133,31 +126,24 @@
                 </div>
             </div>
 
-            <!-- Griglia dei Blocchi Classi per l'Appello -->
-            <div id="appello-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- I blocchi vengono generati dinamicamente via JS -->
-            </div>
+            <!-- Griglia classi -->
+            <div id="appello-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-            <!-- Stato vuoto se non ci sono classi -->
+            <!-- Messaggio se non ci sono classi -->
             <div id="appello-empty" class="hidden bg-white rounded-2xl p-10 text-center border border-slate-200 shadow-sm">
-                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                    </svg>
-                </div>
                 <h3 class="text-base font-bold text-slate-800">Nessuna classe in elenco</h3>
-                <p class="text-sm text-slate-500 mt-1 mb-4">Aggiungi almeno una classe per iniziare a registrare l'appello.</p>
-                <button onclick="openAddModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-900 text-white hover:bg-emerald-950 transition shadow-sm">
+                <p class="text-sm text-slate-500 mt-1 mb-4">Aggiungi una classe per iniziare a registrare l'appello.</p>
+                <button type="button" onclick="openAddModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-900 text-white hover:bg-emerald-950 transition shadow-sm">
                     + Aggiungi la prima classe
                 </button>
             </div>
 
-            <!-- Barra Azione Salvataggio Appello -->
+            <!-- Barra salvataggio -->
             <div id="save-bar" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
                 <p class="text-sm text-slate-600 text-center sm:text-left">
-                    Clicca sui blocchi per segnare le classi presenti (spunta verde), poi salva l'appello per aggiornare le percentuali.
+                    Clicca sulle classi per segnare le presenti, poi salva l'appello per aggiornare le statistiche.
                 </p>
-                <button onclick="saveAppello()" class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-bold bg-emerald-900 hover:bg-emerald-950 text-white shadow-md shadow-emerald-950/20 transition flex items-center justify-center gap-2 active:scale-95">
+                <button type="button" onclick="saveAppello()" class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-bold bg-emerald-900 hover:bg-emerald-950 text-white shadow-md shadow-emerald-950/20 transition flex items-center justify-center gap-2 active:scale-95">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
                     </svg>
@@ -166,10 +152,8 @@
             </div>
         </section>
 
-        <!-- ==================== VISTA 2: STATISTICHE E PERCENTUALI ==================== -->
+        <!-- VISTA 2: STATISTICHE E PERCENTUALI -->
         <section id="view-statistiche" class="hidden space-y-6">
-            
-            <!-- Riepilogo Generale in Alto -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
                     <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Appelli Salvati</p>
@@ -188,48 +172,40 @@
                 <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
                     <div>
                         <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Gestione Storico</p>
-                        <p class="text-xs text-slate-500 mt-1">Visualizza le sessioni o azzera i conteggi.</p>
+                        <p class="text-xs text-slate-500 mt-1">Controlla gli appelli salvati o azzera i dati.</p>
                     </div>
                     <div class="mt-3 flex items-center gap-2">
-                        <button onclick="openHistoryModal()" class="flex-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                        <button type="button" onclick="openHistoryModal()" class="flex-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
                             Storico Appelli
                         </button>
-                        <button onclick="openResetModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition">
+                        <button type="button" onclick="openResetModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition">
                             Azzera
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Intestazione Griglia Percentuali -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                    <h2 class="text-lg font-bold text-slate-900">Percentuali di Presenza per Classe</h2>
-                    <p class="text-sm text-slate-500">Calcolate automaticamente sugli appelli salvati in archivio.</p>
-                </div>
+            <div>
+                <h2 class="text-lg font-bold text-slate-900">Percentuali di Presenza per Classe</h2>
+                <p class="text-sm text-slate-500">Calcolate automaticamente sugli appelli salvati.</p>
             </div>
 
-            <!-- Griglia Blocchi Classi con Percentuale -->
-            <div id="stats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- Generato dinamicamente via JS -->
-            </div>
-
+            <div id="stats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
-
     </main>
 
-    <!-- ==================== MODALE AGGIUNGI CLASSE ==================== -->
+    <!-- MODALE AGGIUNGI CLASSE -->
     <div id="modal-add" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 animate-fade-in">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="text-lg font-bold text-slate-900">Aggiungi Nuova Classe</h3>
-                <button onclick="closeAddModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+                <button type="button" onclick="closeAddModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
-            <form id="form-add-person" onsubmit="handleAddPerson(event)" class="space-y-4">
+            <form id="form-add-class" onsubmit="handleAddClass(event)" class="space-y-4">
                 <div>
                     <label for="input-classe" class="block text-sm font-semibold text-slate-700 mb-1">Nome Classe</label>
                     <input type="text" id="input-classe" required placeholder="Es. 4 STEM" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-emerald-800">
@@ -242,89 +218,72 @@
         </div>
     </div>
 
-    <!-- ==================== MODALE STORICO APPELLI ==================== -->
+    <!-- MODALE STORICO APPELLI -->
     <div id="modal-history" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
         <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-xl border border-slate-200 max-h-[85vh] flex flex-col">
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <h3 class="text-lg font-bold text-slate-900">Storico Appelli Registrati</h3>
-                    <p class="text-xs text-slate-500">Clicca su una data per visualizzare classi presenti e assenti</p>
+                    <p class="text-xs text-slate-500">Clicca su una data per vedere classi presenti e assenti</p>
                 </div>
-                <button onclick="closeHistoryModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+                <button type="button" onclick="closeHistoryModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
-            <div id="history-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1">
-                <!-- Popolato via JS -->
-            </div>
+            <div id="history-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
             <div class="pt-4 mt-4 border-t border-slate-100 flex justify-end">
-                <button onclick="closeHistoryModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Chiudi</button>
+                <button type="button" onclick="closeHistoryModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Chiudi</button>
             </div>
         </div>
     </div>
 
-    <!-- ==================== MODALE DETTAGLIO SINGOLO APPELLO ==================== -->
+    <!-- MODALE DETTAGLIO SINGOLO APPELLO -->
     <div id="modal-session-detail" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
         <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-xl border border-slate-200 max-h-[85vh] flex flex-col">
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <h3 id="detail-session-title" class="text-lg font-bold text-slate-900">Dettaglio Appello</h3>
-                    <p id="detail-session-subtitle" class="text-xs text-slate-500 mt-0.5">Elenco presenti e assenti</p>
+                    <p id="detail-session-subtitle" class="text-xs text-slate-500 mt-0.5">Elenco classi presenti e assenti</p>
                 </div>
-                <button onclick="closeSessionDetailModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+                <button type="button" onclick="closeSessionDetailModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
-            <div id="session-detail-body" class="flex-1 overflow-y-auto space-y-4 pr-1">
-                <!-- Popolato via JS -->
-            </div>
+            <div id="session-detail-body" class="flex-1 overflow-y-auto space-y-4 pr-1"></div>
             <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
-                <button onclick="backToHistoryModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-emerald-900 hover:bg-emerald-50 transition flex items-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
-                    </svg>
+                <button type="button" onclick="backToHistoryModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-emerald-900 hover:bg-emerald-50 transition">
                     Torna allo storico
                 </button>
-                <button onclick="closeSessionDetailModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Chiudi</button>
+                <button type="button" onclick="closeSessionDetailModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Chiudi</button>
             </div>
         </div>
     </div>
 
-    <!-- ==================== MODALE CONFERMA RESET / ELIMINAZIONE ==================== -->
+    <!-- MODALE CONFERMA -->
     <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
-            <div class="w-11 h-11 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-                </svg>
-            </div>
             <h3 id="confirm-title" class="text-lg font-bold text-slate-900">Conferma azione</h3>
             <p id="confirm-message" class="text-sm text-slate-600 mt-1.5">Sei sicuro di voler procedere?</p>
             <div class="flex items-center justify-end gap-2 mt-6">
-                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Annulla</button>
-                <button id="confirm-btn-action" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition">Conferma</button>
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Annulla</button>
+                <button id="confirm-btn-action" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition">Conferma</button>
             </div>
         </div>
     </div>
 
-    <!-- ==================== NOTIFICA TOAST ==================== -->
+    <!-- TOAST NOTIFICA -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium border border-slate-700">
-            <span id="toast-icon" class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                </svg>
-            </span>
-            <span id="toast-message">Appello salvato con successo!</span>
+            <span id="toast-icon" class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0"></span>
+            <span id="toast-message">Operazione completata</span>
         </div>
     </div>
 
     <script type="module">
-        // Importazioni modulari Firebase SDK (v11.6.1) per Firestore e autenticazione
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import {
@@ -338,9 +297,7 @@
             writeBatch
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // =========================================================================
-        // CONFIGURAZIONE PROGETTO FIREBASE
-        // =========================================================================
+        // Configurazione Firebase condivisa
         const firebaseConfig = {
             apiKey: "AIzaSyD2nXg_qQ9q2mSGmgsmkX2oDyniwk2yy1M",
             authDomain: "registro-presenze-76094.firebaseapp.com",
@@ -350,12 +307,10 @@
             appId: "1:900973864262:web:1cbef0b78217e4d33df147"
         };
 
-        // Namespace dedicato al Comitato Studentesco per non sovrapporre i dati all'altro registro
         const appId = typeof __app_id !== 'undefined' && __app_id
-            ? `${__app_id}-comitato`
-            : 'comitato-studentesco-app';
+            ? `${__app_id}-comitato-v3`
+            : 'comitato-studentesco-v3';
 
-        // Dati iniziali pre-popolati (solo classi, usati se la collezione su Firestore è vuota)
         const DEFAULT_CLASSES = [
             { id: 'c1', classe: '1A' },
             { id: 'c2', classe: '2A' },
@@ -365,47 +320,39 @@
             { id: 'c6', classe: '5C' }
         ];
 
-        // Stato dell'applicazione
         let classesList = [...DEFAULT_CLASSES];
         let sessions = [];
-        let currentAttendance = {}; // Mappa { classId: boolean }
+        let currentAttendance = {};
         let toastTimeout = null;
 
-        // Riferimenti Firestore
         let db = null;
         let auth = null;
         let currentUser = null;
         let isCloudReady = false;
-        let hasSeededDefaultPeople = false;
-        let unsubscribePeople = null;
-        let unsubscribeSessions = null;
+        let hasSeededDefaults = false;
+        let unsubClasses = null;
+        let unsubSessions = null;
 
-        // Espone subito le funzioni globali per gli attributi onclick/onsubmit HTML
-        window.switchView = switchView;
-        window.togglePersonAttendance = togglePersonAttendance;
-        window.markAll = markAll;
-        window.saveAppello = saveAppello;
-        window.openAddModal = openAddModal;
-        window.closeAddModal = closeAddModal;
-        window.handleAddPerson = handleAddPerson;
-        window.confirmDeletePerson = confirmDeletePerson;
-        window.openHistoryModal = openHistoryModal;
-        window.closeHistoryModal = closeHistoryModal;
-        window.openSessionDetail = openSessionDetail;
-        window.closeSessionDetailModal = closeSessionDetailModal;
-        window.backToHistoryModal = backToHistoryModal;
-        window.deleteSingleSession = deleteSingleSession;
-        window.openResetModal = openResetModal;
-        window.closeConfirmModal = closeConfirmModal;
+        // Funzioni esposte su window per gli eventi HTML
+        Object.assign(window, {
+            switchView,
+            toggleClassAttendance,
+            markAll,
+            saveAppello,
+            openAddModal,
+            closeAddModal,
+            handleAddClass,
+            confirmDeleteClass,
+            openHistoryModal,
+            closeHistoryModal,
+            openSessionDetail,
+            closeSessionDetailModal,
+            backToHistoryModal,
+            deleteSingleSession,
+            openResetModal,
+            closeConfirmModal
+        });
 
-        // Verifica se firebaseConfig contiene ancora valori segnaposto
-        function hasPlaceholderConfig(cfg) {
-            if (!cfg || typeof cfg !== 'object') return true;
-            const requiredKeys = ['apiKey', 'authDomain', 'projectId', 'appId'];
-            return requiredKeys.some(k => !cfg[k] || String(cfg[k]).includes('INSERISCI_QUI_'));
-        }
-
-        // Restituisce i riferimenti alle collezioni pubbliche condivise su Firestore
         function getClassesCollectionRef() {
             return collection(db, 'artifacts', appId, 'public', 'data', 'classi');
         }
@@ -414,277 +361,115 @@
             return collection(db, 'artifacts', appId, 'public', 'data', 'appelli');
         }
 
-        // Avvio immediato dell'interfaccia e connessione cloud
-        async function bootstrapApp() {
-            initDateInput();
-            initCurrentAttendance();
-            renderAppello();
-            renderStatistiche();
-            await initFirebaseCloud();
+        function sortClasses(list) {
+            return [...list].sort((a, b) => a.classe.localeCompare(b.classe, 'it', { numeric: true }));
         }
 
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', bootstrapApp);
-        } else {
-            bootstrapApp();
-        }
-
-        // Inizializza Firebase Auth e ascolta in tempo reale Firestore
-        async function initFirebaseCloud() {
-            if (hasPlaceholderConfig(firebaseConfig)) {
-                isCloudReady = false;
-                classesList = [...DEFAULT_CLASSES];
-                sessions = [];
-                initCurrentAttendance();
-                renderAppello();
-                renderStatistiche();
-                showToast('Configura firebaseConfig nel codice per salvare i dati su Firestore.', 'warning');
-                return;
-            }
-
-            try {
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                // Autenticazione prima di leggere o scrivere su Firestore
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = cred.user;
-                } else {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
-                }
-
-                if (!currentUser) return;
-                isCloudReady = true;
-                subscribeToFirestore();
-            } catch (err) {
-                console.error('Errore inizializzazione Firebase:', err);
-                isCloudReady = false;
-                classesList = [...DEFAULT_CLASSES];
-                initCurrentAttendance();
-                renderAppello();
-                renderStatistiche();
-                showToast('Errore di connessione a Firestore. Controlla configurazione e regole.', 'error');
-            }
-        }
-
-        // Sottoscrizione in tempo reale a classi e appelli su Firestore
-        function subscribeToFirestore() {
-            if (!db || !currentUser) return;
-
-            if (unsubscribePeople) unsubscribePeople();
-            if (unsubscribeSessions) unsubscribeSessions();
-
-            const classesCol = getClassesCollectionRef();
-            unsubscribePeople = onSnapshot(
-                classesCol,
-                async (snapshot) => {
-                    try {
-                        if (snapshot.empty && !hasSeededDefaultPeople) {
-                            hasSeededDefaultPeople = true;
-                            for (const item of DEFAULT_CLASSES) {
-                                await setDoc(doc(classesCol, item.id), {
-                                    classe: item.classe
-                                });
-                            }
-                            return;
-                        }
-
-                        const loadedClasses = [];
-                        snapshot.forEach((docSnap) => {
-                            const data = docSnap.data() || {};
-                            const className = data.classe || data.nome || '';
-                            if (className) {
-                                loadedClasses.push({
-                                    id: docSnap.id,
-                                    classe: String(className)
-                                });
-                            }
-                        });
-
-                        // Ordina alfabeticamente per nome classe (es. 1A, 2A, 3A, 4B, 4 STEM, 5C)
-                        loadedClasses.sort((a, b) => a.classe.localeCompare(b.classe, 'it', { numeric: true }));
-                        classesList = loadedClasses;
-                        initCurrentAttendance();
-                        renderAppello();
-                        renderStatistiche();
-                    } catch (e) {
-                        console.error('Errore elaborazione elenco classi:', e);
-                    }
-                },
-                (err) => {
-                    console.error('Errore listener classi Firestore:', err);
-                    showToast('Impossibile leggere l’elenco delle classi da Firestore.', 'error');
-                }
-            );
-
-            const sessionsCol = getSessionsCollectionRef();
-            unsubscribeSessions = onSnapshot(
-                sessionsCol,
-                (snapshot) => {
-                    try {
-                        const loadedSessions = [];
-                        snapshot.forEach((docSnap) => {
-                            const data = docSnap.data() || {};
-                            loadedSessions.push({
-                                id: docSnap.id,
-                                date: data.date || '',
-                                timestamp: data.timestamp || '',
-                                totalPeople: Number(data.totalPeople) || 0,
-                                presentCount: Number(data.presentCount) || 0,
-                                records: data.records && typeof data.records === 'object' ? data.records : {},
-                                snapshotNames: data.snapshotNames && typeof data.snapshotNames === 'object' ? data.snapshotNames : {}
-                            });
-                        });
-
-                        loadedSessions.sort((a, b) => {
-                            if (a.date !== b.date) return a.date.localeCompare(b.date);
-                            return String(a.timestamp).localeCompare(String(b.timestamp));
-                        });
-
-                        sessions = loadedSessions;
-                        renderStatistiche();
-
-                        const historyModal = document.getElementById('modal-history');
-                        if (historyModal && !historyModal.classList.contains('hidden')) {
-                            renderHistoryList();
-                        }
-                    } catch (e) {
-                        console.error('Errore elaborazione storico appelli:', e);
-                    }
-                },
-                (err) => {
-                    console.error('Errore listener appelli Firestore:', err);
-                    showToast('Impossibile leggere lo storico appelli da Firestore.', 'error');
-                }
-            );
-        }
-
-        // Imposta la data odierna nel selettore
         function initDateInput() {
-            const dateInput = document.getElementById('appello-date');
-            if (!dateInput) return;
-            const today = new Date();
-            const yyyy = today.getFullYear();
-            const mm = String(today.getMonth() + 1).padStart(2, '0');
-            const dd = String(today.getDate()).padStart(2, '0');
-            dateInput.value = `${yyyy}-${mm}-${dd}`;
+            const input = document.getElementById('appello-date');
+            if (!input) return;
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            input.value = `${yyyy}-${mm}-${dd}`;
         }
 
-        // Inizializza lo stato temporaneo delle spunte dell'appello corrente
-        function initCurrentAttendance() {
-            const nextState = {};
+        function syncAttendanceMap() {
+            const next = {};
             classesList.forEach(c => {
-                nextState[c.id] = currentAttendance[c.id] !== undefined ? currentAttendance[c.id] : false;
+                next[c.id] = Boolean(currentAttendance[c.id]);
             });
-            currentAttendance = nextState;
+            currentAttendance = next;
         }
 
-        // Cambio vista tra "Appello" e "Statistiche"
-        function switchView(viewName) {
+        function getBadgeCode(classeStr) {
+            return String(classeStr || '').replace(/\s+/g, '').toUpperCase().slice(0, 3) || 'CL';
+        }
+
+        function switchView(view) {
             const viewAppello = document.getElementById('view-appello');
-            const viewStatistiche = document.getElementById('view-statistiche');
+            const viewStats = document.getElementById('view-statistiche');
             const navAppello = document.getElementById('nav-appello');
-            const navStatistiche = document.getElementById('nav-statistiche');
+            const navStats = document.getElementById('nav-statistiche');
 
-            const activeClasses = ['bg-white', 'text-emerald-900', 'shadow-sm'];
-            const inactiveClasses = ['text-slate-600', 'hover:text-slate-900'];
+            const active = ['bg-white', 'text-emerald-900', 'shadow-sm'];
+            const inactive = ['text-slate-600', 'hover:text-slate-900'];
 
-            if (viewName === 'appello') {
+            if (view === 'appello') {
                 viewAppello.classList.remove('hidden');
-                viewStatistiche.classList.add('hidden');
-
-                navAppello.classList.add(...activeClasses);
-                navAppello.classList.remove(...inactiveClasses);
-
-                navStatistiche.classList.remove(...activeClasses);
-                navStatistiche.classList.add(...inactiveClasses);
-
+                viewStats.classList.add('hidden');
+                navAppello.classList.add(...active);
+                navAppello.classList.remove(...inactive);
+                navStats.classList.remove(...active);
+                navStats.classList.add(...inactive);
                 renderAppello();
             } else {
                 viewAppello.classList.add('hidden');
-                viewStatistiche.classList.remove('hidden');
-
-                navStatistiche.classList.add(...activeClasses);
-                navStatistiche.classList.remove(...inactiveClasses);
-
-                navAppello.classList.remove(...activeClasses);
-                navAppello.classList.add(...inactiveClasses);
-
+                viewStats.classList.remove('hidden');
+                navStats.classList.add(...active);
+                navStats.classList.remove(...inactive);
+                navAppello.classList.remove(...active);
+                navAppello.classList.add(...inactive);
                 renderStatistiche();
             }
         }
 
-        // Commuta presenza/assenza di una classe
-        function togglePersonAttendance(classId) {
+        function toggleClassAttendance(classId) {
             currentAttendance[classId] = !currentAttendance[classId];
             renderAppello();
         }
 
-        // Segna tutte presenti o assenti
-        function markAll(isPresent) {
+        function markAll(present) {
             classesList.forEach(c => {
-                currentAttendance[c.id] = isPresent;
+                currentAttendance[c.id] = present;
             });
             renderAppello();
         }
 
-        // Genera una sigla breve di max 3 caratteri per l'avatar della classe
-        function getClassBadgeCode(classeStr) {
-            const cleaned = String(classeStr || '').replace(/\s+/g, '').toUpperCase();
-            return cleaned.slice(0, 3) || 'CL';
-        }
-
-        // Renderizza la griglia della pagina Appello (solo classi)
         function renderAppello() {
             const grid = document.getElementById('appello-grid');
-            const emptyState = document.getElementById('appello-empty');
+            const empty = document.getElementById('appello-empty');
             const saveBar = document.getElementById('save-bar');
-            const liveCounter = document.getElementById('live-counter');
+            const counter = document.getElementById('live-counter');
 
             if (classesList.length === 0) {
                 grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
+                empty.classList.remove('hidden');
                 saveBar.classList.add('hidden');
-                liveCounter.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-400"></span> 0 Classi presenti su 0`;
+                counter.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-400"></span> 0 Classi presenti su 0`;
                 return;
             }
 
-            emptyState.classList.add('hidden');
+            empty.classList.add('hidden');
             saveBar.classList.remove('hidden');
 
             let presentCount = 0;
             grid.innerHTML = classesList.map(item => {
                 const isPresent = Boolean(currentAttendance[item.id]);
                 if (isPresent) presentCount++;
-
-                const badgeCode = getClassBadgeCode(item.classe);
+                const code = getBadgeCode(item.classe);
 
                 return `
-                    <div onclick="togglePersonAttendance('${item.id}')" 
-                         role="checkbox" 
-                         aria-checked="${isPresent}" 
+                    <div onclick="toggleClassAttendance('${item.id}')"
+                         role="checkbox"
+                         aria-checked="${isPresent}"
                          tabindex="0"
-                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePersonAttendance('${item.id}');}"
-                         class="person-card group relative cursor-pointer select-none rounded-2xl p-4 border-2 transition-all duration-200 overflow-hidden shadow-xs hover:shadow-md focus:outline-none ${
-                            isPresent 
-                            ? 'bg-emerald-50/70 border-emerald-700' 
-                            : 'bg-white border-slate-200 hover:border-emerald-700/50'
+                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleClassAttendance('${item.id}');}"
+                         class="class-card group relative cursor-pointer select-none rounded-2xl p-4 border-2 transition-all duration-200 overflow-hidden shadow-xs hover:shadow-md focus:outline-none ${
+                            isPresent
+                                ? 'bg-emerald-50/75 border-emerald-700'
+                                : 'bg-white border-slate-200 hover:border-emerald-700/50'
                          }">
-                        
-                        <!-- Sinistra: Badge Classe + Nome Classe -->
-                        <div class="person-card-left">
-                            <div class="person-card-left-inner">
+                        <div class="class-card-left">
+                            <div class="class-card-left-inner">
                                 <div class="w-11 h-11 rounded-xl font-extrabold text-xs tracking-tight flex items-center justify-center shrink-0 transition-colors ${
-                                    isPresent 
-                                    ? 'bg-emerald-800 text-white' 
-                                    : 'bg-slate-100 text-slate-700 group-hover:bg-emerald-900/10 group-hover:text-emerald-900'
+                                    isPresent
+                                        ? 'bg-emerald-800 text-white'
+                                        : 'bg-slate-100 text-slate-700 group-hover:bg-emerald-900/10 group-hover:text-emerald-900'
                                 }">
-                                    ${escapeHtml(badgeCode)}
+                                    ${escapeHtml(code)}
                                 </div>
-
                                 <div class="min-w-0 flex-1 overflow-hidden">
                                     <p class="text-base sm:text-lg font-extrabold text-slate-900 truncate">
                                         Classe ${escapeHtml(item.classe)}
@@ -695,15 +480,12 @@
                                 </div>
                             </div>
                         </div>
-
-                        <!-- Destra: Quadrato Spunta + Pulsante Elimina (sempre bloccati a destra) -->
-                        <div class="person-card-right">
-                            <div class="person-card-right-inner">
-                                <!-- Quadrato cliccabile per spunta -->
+                        <div class="class-card-right">
+                            <div class="class-card-right-inner">
                                 <div class="w-8 h-8 rounded-lg border-2 flex items-center justify-center shrink-0 transition-all duration-200 ${
-                                    isPresent 
-                                    ? 'bg-emerald-700 border-emerald-700 text-white scale-105 shadow-xs' 
-                                    : 'bg-white border-slate-300 group-hover:border-emerald-700'
+                                    isPresent
+                                        ? 'bg-emerald-700 border-emerald-700 text-white scale-105 shadow-xs'
+                                        : 'bg-white border-slate-300 group-hover:border-emerald-700'
                                 }">
                                     ${isPresent ? `
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
@@ -711,11 +493,9 @@
                                         </svg>
                                     ` : ''}
                                 </div>
-
-                                <!-- Rimuovi classe -->
-                                <button type="button" 
-                                        onclick="event.stopPropagation(); confirmDeletePerson('${item.id}')" 
-                                        title="Rimuovi classe dall'elenco"
+                                <button type="button"
+                                        onclick="event.stopPropagation(); confirmDeleteClass('${item.id}')"
+                                        title="Rimuovi classe"
                                         class="p-1.5 rounded-lg text-slate-300 hover:text-rose-600 hover:bg-rose-50 transition shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
@@ -727,50 +507,51 @@
                 `;
             }).join('');
 
-            liveCounter.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-700"></span> ${presentCount} Classi presenti su ${classesList.length}`;
+            counter.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-700"></span> ${presentCount} Classi presenti su ${classesList.length}`;
         }
 
-        // Salva l'appello corrente su Firestore
         async function saveAppello() {
             if (classesList.length === 0) return;
-
-            if (!isCloudReady || !db || !currentUser) {
-                showToast('Connessione a Firestore non pronta. Riprova tra un attimo.', 'warning');
-                return;
-            }
 
             const dateVal = document.getElementById('appello-date').value || new Date().toISOString().split('T')[0];
             const records = {};
             const snapshotNames = {};
             let presentCount = 0;
 
-            classesList.forEach(c => {
-                const isPresent = Boolean(currentAttendance[c.id]);
-                records[c.id] = isPresent;
-                snapshotNames[c.id] = `Classe ${c.classe}`;
+            classesList.forEach(item => {
+                const isPresent = Boolean(currentAttendance[item.id]);
+                records[item.id] = isPresent;
+                snapshotNames[item.id] = `Classe ${item.classe}`;
                 if (isPresent) presentCount++;
             });
 
             const sessionId = 'app_' + Date.now();
-            const sessionPayload = {
+            const payload = {
                 date: dateVal,
                 timestamp: new Date().toISOString(),
                 totalPeople: classesList.length,
-                presentCount: presentCount,
-                records: records,
-                snapshotNames: snapshotNames
+                presentCount,
+                records,
+                snapshotNames
             };
 
+            sessions.push({ id: sessionId, ...payload });
+            renderStatistiche();
+
+            if (!isCloudReady || !db || !currentUser) {
+                showToast(`Appello del ${formatDateItalian(dateVal)} salvato (${presentCount}/${classesList.length} classi presenti).`);
+                return;
+            }
+
             try {
-                await setDoc(doc(getSessionsCollectionRef(), sessionId), sessionPayload);
+                await setDoc(doc(getSessionsCollectionRef(), sessionId), payload);
                 showToast(`Appello del ${formatDateItalian(dateVal)} salvato (${presentCount}/${classesList.length} classi presenti)!`);
             } catch (err) {
-                console.error('Errore salvataggio appello su Firestore:', err);
-                showToast('Errore durante il salvataggio dell’appello su Firestore.', 'error');
+                console.error('Errore salvataggio appello:', err);
+                showToast('Salvato in sessione locale (controlla i permessi Firestore).', 'warning');
             }
         }
 
-        // Calcola e renderizza le statistiche e le percentuali di presenza per classe
         function renderStatistiche() {
             const totalSessionsEl = document.getElementById('stat-total-sessions');
             const globalAvgEl = document.getElementById('stat-global-avg');
@@ -782,46 +563,39 @@
                 globalAvgEl.textContent = '0%';
                 statsGrid.innerHTML = `
                     <div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-sm text-slate-500">
-                        Nessuna classe presente in elenco. Aggiungi classi nella scheda "Appello".
+                        Nessuna classe in elenco. Aggiungi classi nella scheda "Appello".
                     </div>
                 `;
                 return;
             }
 
-            let sumPercentages = 0;
-            let countedClasses = 0;
+            let sumPerc = 0;
+            let counted = 0;
 
             statsGrid.innerHTML = classesList.map(item => {
-                let totalSessionsForClass = 0;
-                let presencesForClass = 0;
+                let totalForClass = 0;
+                let presentForClass = 0;
 
                 sessions.forEach(sess => {
                     if (sess.records && Object.prototype.hasOwnProperty.call(sess.records, item.id)) {
-                        totalSessionsForClass++;
-                        if (sess.records[item.id] === true) {
-                            presencesForClass++;
-                        }
+                        totalForClass++;
+                        if (sess.records[item.id] === true) presentForClass++;
                     }
                 });
 
-                const percentage = totalSessionsForClass > 0
-                    ? Math.round((presencesForClass / totalSessionsForClass) * 100)
-                    : 0;
-
-                if (totalSessionsForClass > 0) {
-                    sumPercentages += percentage;
-                    countedClasses++;
+                const perc = totalForClass > 0 ? Math.round((presentForClass / totalForClass) * 100) : 0;
+                if (totalForClass > 0) {
+                    sumPerc += perc;
+                    counted++;
                 }
-
-                const badgeCode = getClassBadgeCode(item.classe);
 
                 let badgeColor = 'bg-slate-100 text-slate-600';
                 let barColor = 'bg-slate-400';
-                if (totalSessionsForClass > 0) {
-                    if (percentage >= 75) {
+                if (totalForClass > 0) {
+                    if (perc >= 75) {
                         badgeColor = 'bg-emerald-50 text-emerald-900 border border-emerald-200';
                         barColor = 'bg-emerald-800';
-                    } else if (percentage >= 50) {
+                    } else if (perc >= 50) {
                         badgeColor = 'bg-amber-50 text-amber-700 border border-amber-200';
                         barColor = 'bg-amber-500';
                     } else {
@@ -835,35 +609,31 @@
                         <div class="flex items-center justify-between gap-3">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div class="w-11 h-11 rounded-xl bg-emerald-900/10 text-emerald-900 font-extrabold text-xs flex items-center justify-center shrink-0">
-                                    ${escapeHtml(badgeCode)}
+                                    ${escapeHtml(getBadgeCode(item.classe))}
                                 </div>
                                 <div class="min-w-0">
                                     <p class="text-base font-extrabold text-slate-900 truncate">
                                         Classe ${escapeHtml(item.classe)}
                                     </p>
                                     <p class="text-xs text-slate-500 mt-0.5">
-                                        ${presencesForClass} presenze su ${totalSessionsForClass} appelli
+                                        ${presentForClass} presenze su ${totalForClass} appelli
                                     </p>
                                 </div>
                             </div>
-
                             <span class="px-2.5 py-1 rounded-xl text-sm font-extrabold shrink-0 ${badgeColor}">
-                                ${percentage}%
+                                ${perc}%
                             </span>
                         </div>
-
                         <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                            <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${percentage}%"></div>
+                            <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${perc}%"></div>
                         </div>
                     </div>
                 `;
             }).join('');
 
-            const globalAvg = countedClasses > 0 ? Math.round(sumPercentages / countedClasses) : 0;
-            globalAvgEl.textContent = `${globalAvg}%`;
+            globalAvgEl.textContent = `${counted > 0 ? Math.round(sumPerc / counted) : 0}%`;
         }
 
-        // ==================== GESTIONE MODALI ====================
         function openAddModal() {
             const modal = document.getElementById('modal-add');
             modal.classList.remove('hidden');
@@ -875,57 +645,60 @@
             const modal = document.getElementById('modal-add');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-            document.getElementById('form-add-person').reset();
+            document.getElementById('form-add-class').reset();
         }
 
-        async function handleAddPerson(event) {
+        async function handleAddClass(event) {
             event.preventDefault();
-            const classeInput = document.getElementById('input-classe');
-            const classe = classeInput ? classeInput.value.trim() : '';
-
+            const input = document.getElementById('input-classe');
+            const classe = input ? input.value.trim() : '';
             if (!classe) return;
 
+            const newId = 'c_' + Date.now();
+            classesList = sortClasses([...classesList, { id: newId, classe }]);
+            currentAttendance[newId] = false;
+            renderAppello();
+            renderStatistiche();
+            closeAddModal();
+
             if (!isCloudReady || !db || !currentUser) {
-                showToast('Inserisci prima la tua configurazione firebaseConfig per salvare su Firestore.', 'warning');
+                showToast(`Classe ${classe} aggiunta!`);
                 return;
             }
 
-            const newId = 'c_' + Date.now();
-
             try {
-                await setDoc(doc(getClassesCollectionRef(), newId), {
-                    classe: classe
-                });
-
-                currentAttendance[newId] = false;
-                closeAddModal();
+                await setDoc(doc(getClassesCollectionRef(), newId), { classe });
                 showToast(`Classe ${classe} aggiunta all'elenco!`);
             } catch (err) {
-                console.error('Errore aggiunta classe su Firestore:', err);
-                showToast('Errore durante l’aggiunta della classe su Firestore.', 'error');
+                console.error('Errore aggiunta classe:', err);
+                showToast(`Classe ${classe} aggiunta in sessione locale.`, 'warning');
             }
         }
 
-        function confirmDeletePerson(classId) {
+        function confirmDeleteClass(classId) {
             const item = classesList.find(c => c.id === classId);
             if (!item) return;
 
             openConfirmModal(
                 'Rimuovi classe',
-                `Vuoi rimuovere la Classe ${item.classe} dall'elenco? Lo storico degli appelli già salvati verrà conservato.`,
+                `Vuoi rimuovere la Classe ${item.classe} dall'elenco?`,
                 async () => {
+                    classesList = classesList.filter(c => c.id !== classId);
+                    delete currentAttendance[classId];
+                    renderAppello();
+                    renderStatistiche();
+
                     if (!isCloudReady || !db || !currentUser) {
-                        showToast('Inserisci prima la tua configurazione firebaseConfig per modificare i dati.', 'warning');
+                        showToast(`Classe ${item.classe} rimossa.`);
                         return;
                     }
 
                     try {
                         await deleteDoc(doc(getClassesCollectionRef(), classId));
-                        delete currentAttendance[classId];
-                        showToast(`Classe ${item.classe} rimossa dall'elenco.`);
+                        showToast(`Classe ${item.classe} rimossa.`);
                     } catch (err) {
-                        console.error('Errore rimozione classe su Firestore:', err);
-                        showToast('Errore durante la rimozione della classe su Firestore.', 'error');
+                        console.error('Errore rimozione classe:', err);
+                        showToast('Classe rimossa in sessione locale.', 'warning');
                     }
                 }
             );
@@ -947,20 +720,12 @@
         function renderHistoryList() {
             const listEl = document.getElementById('history-list');
             if (sessions.length === 0) {
-                listEl.innerHTML = `
-                    <div class="text-center py-8 text-sm text-slate-500">
-                        Nessun appello salvato nello storico.
-                    </div>
-                `;
+                listEl.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">Nessun appello salvato nello storico.</div>`;
                 return;
             }
 
-            const orderedSessions = [...sessions].reverse();
-            listEl.innerHTML = orderedSessions.map(sess => {
-                const perc = sess.totalPeople > 0
-                    ? Math.round((sess.presentCount / sess.totalPeople) * 100)
-                    : 0;
-
+            listEl.innerHTML = [...sessions].reverse().map(sess => {
+                const perc = sess.totalPeople > 0 ? Math.round((sess.presentCount / sess.totalPeople) * 100) : 0;
                 return `
                     <div onclick="openSessionDetail('${sess.id}')"
                          role="button"
@@ -968,16 +733,12 @@
                          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSessionDetail('${sess.id}');}"
                          class="cursor-pointer p-3.5 rounded-xl border border-slate-200 hover:border-emerald-700/50 hover:bg-emerald-50/40 transition flex items-center justify-between gap-3 bg-white">
                         <div class="min-w-0">
-                            <p class="text-sm font-bold text-slate-900">
-                                ${escapeHtml(formatDateItalian(sess.date))}
-                            </p>
-                            <p class="text-xs text-slate-500 mt-0.5">
-                                ${sess.presentCount} classi presenti su ${sess.totalPeople} (${perc}%) · Clicca per dettagli
-                            </p>
+                            <p class="text-sm font-bold text-slate-900">${escapeHtml(formatDateItalian(sess.date))}</p>
+                            <p class="text-xs text-slate-500 mt-0.5">${sess.presentCount} classi presenti su ${sess.totalPeople} (${perc}%)</p>
                         </div>
                         <button type="button"
                                 onclick="event.stopPropagation(); deleteSingleSession('${sess.id}')"
-                                title="Elimina questo appello"
+                                title="Elimina appello"
                                 class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
@@ -991,12 +752,7 @@
         function openSessionDetail(sessionId) {
             const sess = sessions.find(s => s.id === sessionId);
             if (!sess) return;
-
             closeHistoryModal();
-
-            const titleEl = document.getElementById('detail-session-title');
-            const subtitleEl = document.getElementById('detail-session-subtitle');
-            const bodyEl = document.getElementById('session-detail-body');
 
             const presenti = [];
             const assenti = [];
@@ -1004,58 +760,29 @@
             const snapshotNames = sess.snapshotNames || {};
 
             Object.keys(records).forEach(classId => {
-                const currentClass = classesList.find(c => c.id === classId);
-                const label = currentClass
-                    ? `Classe ${currentClass.classe}`
-                    : (snapshotNames[classId] || 'Classe rimossa');
-
-                if (records[classId] === true) {
-                    presenti.push(label);
-                } else {
-                    assenti.push(label);
-                }
+                const current = classesList.find(c => c.id === classId);
+                const label = current ? `Classe ${current.classe}` : (snapshotNames[classId] || 'Classe rimossa');
+                if (records[classId] === true) presenti.push(label);
+                else assenti.push(label);
             });
 
-            titleEl.textContent = `Appello del ${formatDateItalian(sess.date)}`;
-            subtitleEl.textContent = `${presenti.length} classi presenti · ${assenti.length} classi assenti`;
+            document.getElementById('detail-session-title').textContent = `Appello del ${formatDateItalian(sess.date)}`;
+            document.getElementById('detail-session-subtitle').textContent = `${presenti.length} presenti · ${assenti.length} assenti`;
 
-            bodyEl.innerHTML = `
+            document.getElementById('session-detail-body').innerHTML = `
                 <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2.5 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-emerald-700"></span>
-                        Classi Presenti (${presenti.length})
-                    </h4>
-                    ${presenti.length > 0 ? `
-                        <ul class="space-y-1.5">
-                            ${presenti.map(name => `
-                                <li class="text-sm font-medium text-slate-800 bg-white px-3 py-2 rounded-lg border border-emerald-100 flex items-center gap-2">
-                                    <svg class="w-4 h-4 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                                    </svg>
-                                    <span>${escapeHtml(name)}</span>
-                                </li>
-                            `).join('')}
-                        </ul>
-                    ` : `<p class="text-xs text-slate-500 italic">Nessuna classe presente registrata.</p>`}
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2.5">Classi Presenti (${presenti.length})</h4>
+                    ${presenti.length > 0
+                        ? `<ul class="space-y-1.5">${presenti.map(n => `<li class="text-sm font-medium text-slate-800 bg-white px-3 py-2 rounded-lg border border-emerald-100">${escapeHtml(n)}</li>`).join('')}</ul>`
+                        : `<p class="text-xs text-slate-500 italic">Nessuna classe presente.</p>`
+                    }
                 </div>
-
                 <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-4">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-rose-700 mb-2.5 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-                        Classi Assenti (${assenti.length})
-                    </h4>
-                    ${assenti.length > 0 ? `
-                        <ul class="space-y-1.5">
-                            ${assenti.map(name => `
-                                <li class="text-sm font-medium text-slate-800 bg-white px-3 py-2 rounded-lg border border-rose-100 flex items-center gap-2">
-                                    <svg class="w-4 h-4 text-rose-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                                    </svg>
-                                    <span>${escapeHtml(name)}</span>
-                                </li>
-                            `).join('')}
-                        </ul>
-                    ` : `<p class="text-xs text-slate-500 italic">Nessuna classe assente registrata.</p>`}
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-rose-700 mb-2.5">Classi Assenti (${assenti.length})</h4>
+                    ${assenti.length > 0
+                        ? `<ul class="space-y-1.5">${assenti.map(n => `<li class="text-sm font-medium text-slate-800 bg-white px-3 py-2 rounded-lg border border-rose-100">${escapeHtml(n)}</li>`).join('')}</ul>`
+                        : `<p class="text-xs text-slate-500 italic">Nessuna classe assente.</p>`
+                    }
                 </div>
             `;
 
@@ -1076,46 +803,44 @@
         }
 
         async function deleteSingleSession(sessionId) {
-            if (!isCloudReady || !db || !currentUser) {
-                showToast('Inserisci prima la tua configurazione firebaseConfig per modificare i dati.', 'warning');
-                return;
-            }
+            sessions = sessions.filter(s => s.id !== sessionId);
+            renderHistoryList();
+            renderStatistiche();
 
+            if (!isCloudReady || !db || !currentUser) return;
             try {
                 await deleteDoc(doc(getSessionsCollectionRef(), sessionId));
                 showToast('Appello eliminato dallo storico.');
             } catch (err) {
-                console.error('Errore eliminazione appello su Firestore:', err);
-                showToast('Errore durante l’eliminazione dell’appello.', 'error');
+                console.error('Errore eliminazione appello:', err);
             }
         }
 
         function openResetModal() {
             if (sessions.length === 0) {
-                showToast('Lo storico degli appelli è già vuoto.');
+                showToast('Lo storico è già vuoto.');
                 return;
             }
             openConfirmModal(
                 'Azzera storico appelli',
-                'Sei sicuro di voler eliminare tutti gli appelli salvati e riportare le percentuali a 0%? L’elenco delle classi verrà mantenuto.',
+                'Vuoi eliminare tutti gli appelli salvati? L’elenco delle classi resterà invariato.',
                 async () => {
+                    sessions = [];
+                    renderStatistiche();
+
                     if (!isCloudReady || !db || !currentUser) {
-                        showToast('Inserisci prima la tua configurazione firebaseConfig per modificare i dati.', 'warning');
+                        showToast('Storico azzerato.');
                         return;
                     }
 
                     try {
-                        const sessionsCol = getSessionsCollectionRef();
-                        const snap = await getDocs(sessionsCol);
+                        const snap = await getDocs(getSessionsCollectionRef());
                         const batch = writeBatch(db);
-                        snap.forEach((docSnap) => {
-                            batch.delete(docSnap.ref);
-                        });
+                        snap.forEach(d => batch.delete(d.ref));
                         await batch.commit();
-                        showToast('Storico appelli azzerato con successo.');
+                        showToast('Storico appelli azzerato.');
                     } catch (err) {
-                        console.error('Errore azzeramento storico su Firestore:', err);
-                        showToast('Errore durante l’azzeramento dello storico.', 'error');
+                        console.error('Errore azzeramento storico:', err);
                     }
                 }
             );
@@ -1125,13 +850,10 @@
             const modal = document.getElementById('modal-confirm');
             document.getElementById('confirm-title').textContent = title;
             document.getElementById('confirm-message').textContent = message;
-
-            const actionBtn = document.getElementById('confirm-btn-action');
-            actionBtn.onclick = () => {
+            document.getElementById('confirm-btn-action').onclick = () => {
                 closeConfirmModal();
                 onConfirm();
             };
-
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
@@ -1142,39 +864,33 @@
             modal.classList.remove('flex');
         }
 
-        // ==================== UTILITÀ ====================
         function showToast(message, type = 'success') {
             const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toast-message');
-            const toastIcon = document.getElementById('toast-icon');
-            toastMsg.textContent = message;
+            const msg = document.getElementById('toast-message');
+            const icon = document.getElementById('toast-icon');
+            msg.textContent = message;
 
-            if (type === 'error') {
-                toastIcon.className = 'w-6 h-6 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0';
-                toastIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>`;
-            } else if (type === 'warning') {
-                toastIcon.className = 'w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0';
-                toastIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01"></path></svg>`;
+            if (type === 'warning') {
+                icon.className = 'w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0';
+                icon.innerHTML = '!';
             } else {
-                toastIcon.className = 'w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0';
-                toastIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>`;
+                icon.className = 'w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0';
+                icon.innerHTML = '✓';
             }
 
             toast.classList.remove('translate-y-20', 'opacity-0');
             toast.classList.add('translate-y-0', 'opacity-100');
-
             if (toastTimeout) clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
                 toast.classList.remove('translate-y-0', 'opacity-100');
                 toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3600);
+            }, 3200);
         }
 
         function formatDateItalian(isoDate) {
             if (!isoDate) return '';
             const parts = isoDate.split('-');
-            if (parts.length !== 3) return isoDate;
-            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+            return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : isoDate;
         }
 
         function escapeHtml(str) {
@@ -1182,6 +898,78 @@
             div.textContent = str;
             return div.innerHTML;
         }
+
+        async function initCloud() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+                isCloudReady = true;
+
+                if (unsubClasses) unsubClasses();
+                if (unsubSessions) unsubSessions();
+
+                unsubClasses = onSnapshot(getClassesCollectionRef(), async (snap) => {
+                    if (snap.empty && !hasSeededDefaults) {
+                        hasSeededDefaults = true;
+                        for (const item of DEFAULT_CLASSES) {
+                            await setDoc(doc(getClassesCollectionRef(), item.id), { classe: item.classe });
+                        }
+                        return;
+                    }
+
+                    const loaded = [];
+                    snap.forEach(d => {
+                        const data = d.data() || {};
+                        if (data.classe) loaded.push({ id: d.id, classe: String(data.classe) });
+                    });
+                    classesList = sortClasses(loaded);
+                    syncAttendanceMap();
+                    renderAppello();
+                    renderStatistiche();
+                }, err => console.error('Listener classi:', err));
+
+                unsubSessions = onSnapshot(getSessionsCollectionRef(), (snap) => {
+                    const loaded = [];
+                    snap.forEach(d => {
+                        const data = d.data() || {};
+                        loaded.push({
+                            id: d.id,
+                            date: data.date || '',
+                            timestamp: data.timestamp || '',
+                            totalPeople: Number(data.totalPeople) || 0,
+                            presentCount: Number(data.presentCount) || 0,
+                            records: data.records && typeof data.records === 'object' ? data.records : {},
+                            snapshotNames: data.snapshotNames && typeof data.snapshotNames === 'object' ? data.snapshotNames : {}
+                        });
+                    });
+                    loaded.sort((a, b) => (a.date !== b.date ? a.date.localeCompare(b.date) : String(a.timestamp).localeCompare(String(b.timestamp))));
+                    sessions = loaded;
+                    renderStatistiche();
+                    const histModal = document.getElementById('modal-history');
+                    if (histModal && !histModal.classList.contains('hidden')) renderHistoryList();
+                }, err => console.error('Listener appelli:', err));
+            } catch (err) {
+                console.error('Errore Firebase:', err);
+            }
+        }
+
+        // Avvio immediato della UI e sincronizzazione cloud
+        initDateInput();
+        syncAttendanceMap();
+        renderAppello();
+        renderStatistiche();
+        initCloud();
     </script>
 </body>
 </html>
