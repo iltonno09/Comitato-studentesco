@@ -250,57 +250,6 @@
                     <h3 class="text-lg font-bold text-slate-900">Storico Appelli Registrati</h3>
                     <p class="text-xs text-slate-500">Clicca su una data per visualizzare classi presenti e assenti</p>
                 </div>
-            </div>
-
-            <!-- Griglia Blocchi Persone con Percentuale -->
-            <div id="stats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- Generato dinamicamente via JS -->
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- ==================== MODALE AGGIUNGI PERSONA ==================== -->
-    <div id="modal-add" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 animate-fade-in">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-bold text-slate-900">Aggiungi Nuova Persona</h3>
-                <button onclick="closeAddModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
-            <form id="form-add-person" onsubmit="handleAddPerson(event)" class="space-y-4">
-                <div>
-                    <label for="input-nome" class="block text-sm font-semibold text-slate-700 mb-1">Nome</label>
-                    <input type="text" id="input-nome" required placeholder="Es. Matteo" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-emerald-800">
-                </div>
-                <div>
-                    <label for="input-cognome" class="block text-sm font-semibold text-slate-700 mb-1">Cognome</label>
-                    <input type="text" id="input-cognome" required placeholder="Es. Conti" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-emerald-800">
-                </div>
-                <div>
-                    <label for="input-classe" class="block text-sm font-semibold text-slate-700 mb-1">Classe <span class="text-xs font-normal text-slate-400">(opzionale)</span></label>
-                    <input type="text" id="input-classe" placeholder="Es. 3A" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-emerald-800">
-                </div>
-                <div class="flex items-center justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Annulla</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-emerald-900 hover:bg-emerald-950 text-white shadow-sm transition">Aggiungi</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ==================== MODALE STORICO APPELLI ==================== -->
-    <div id="modal-history" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-        <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-xl border border-slate-200 max-h-[85vh] flex flex-col">
-            <div class="flex items-center justify-between mb-4">
-                <div>
-                    <h3 class="text-lg font-bold text-slate-900">Storico Appelli Registrati</h3>
-                    <p class="text-xs text-slate-500">Clicca su una data per visualizzare presenti e assenti</p>
-                </div>
                 <button onclick="closeHistoryModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
